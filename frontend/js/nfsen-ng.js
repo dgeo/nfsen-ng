@@ -16,50 +16,92 @@ var enable_graph = false,
     nfdump_translation = {
         ff: 'flow record flags in hex',
         ts: 'Start Time - first seen',
+        firstSeen: 'Start Time - first seen',
         te: 'End Time - last seen',
+        lastSeen: 'End Time - last seen',
         tr: 'Time the flow was received by the collector',
+        received: 'Time the flow was received by the collector',
         td: 'Duration',
+        duration: 'Duration',
         pr: 'Protocol',
+        proto: 'Protocol',
         exp: 'Exporter ID',
+        exporterID: 'Exporter ID',
         eng: 'Engine Type/ID',
+        engine: 'Engine Type/ID',
         sa: 'Source Address',
+        srcAddr: 'Source Address',
         da: 'Destination Address',
+        dstAddr: 'Destination Address',
         sap: 'Source Address:Port',
         dap: 'Destination Address:Port',
         sp: 'Source Port',
+        srcPort: 'Source Port',
         dp: 'Destination Port',
+        dstPort: 'Destination Port',
         sn: 'Source Network (mask applied)',
+        srcNet: 'Source Network (mask applied)',
         dn: 'Destination Network (mask applied)',
+        dstNet: 'Destination Network (mask applied)',
         nh: 'Next-hop IP Address',
+        nextIP: 'Next-hop IP Address',
         nhb: 'BGP Next-hop IP Address',
+        bgpNextIP: 'BGP Next-hop IP Address',
         ra: 'Router IP Address',
+        routerIP: 'Router IP Address',
         sas: 'Source AS',
+        srcAS: 'Source AS',
         das: 'Destination AS',
+        dstAS: 'Destination AS',
         nas: 'Next AS',
+        nextAS: 'Next AS',
         pas: 'Previous AS',
+        prevAS: 'Previous AS',
         in: 'Input Interface num',
+        input: 'Input Interface num',
         out: 'Output Interface num',
+        output: 'Output Interface num',
         pkt: 'Packets - default input',
+        packets: 'Packets - default input',
         ipkt: 'Input Packets',
+        inPackets: 'Input Packets',
         opkt: 'Output Packets',
+        outPackets: 'Output Packets',
         byt: 'Bytes - default input',
+        bytes: 'Bytes - default input',
         ibyt: 'Input Bytes',
+        inBytes: 'Input Bytes',
         obyt: 'Output Bytes',
+        outBytes: 'Output Bytes',
         fl: 'Flows',
+        flows: 'Flows',
         flg: 'TCP Flags',
+        flags: 'TCP Flags',
         tos: 'Tos - default src',
         stos: 'Src Tos',
+        srcTos: 'Src Tos',
         dtos: 'Dst Tos',
+        dstTos: 'Dst Tos',
         dir: 'Direction: ingress, egress',
+        direction: 'Direction: ingress, egress',
         smk: 'Src mask',
+        srcMask: 'Src mask',
         dmk: 'Dst mask',
+        dstMask: 'Dst mask',
         fwd: 'Forwarding Status',
+        fwdStatus: 'Forwarding Status',
         svln: 'Src vlan label',
+        srcVlan: 'Src vlan label',
         dvln: 'Dst vlan label',
+        dstVlan: 'Dst vlan label',
         ismc: 'Input Src Mac Addr',
+        inSrcMac: 'Input Src Mac Addr',
         odmc: 'Output Dst Mac Addr',
+        outSrcMac: 'Output Dst Mac Addr',
         idmc: 'Input Dst Mac Addr',
+        inDstMac: 'Input Dst Mac Addr',
         osmc: 'Output Src Mac Addr',
+        outSrcMac: 'Output Src Mac Addr',
         pps: 'Packets per second',
         bps: 'Bytes per second',
         bpp: 'Bytes per packet',
@@ -1159,18 +1201,18 @@ $(document).ready(function () {
                     };
 
                 // add formatter for ip addresses
-                if (['sa', 'da'].indexOf(val) !== -1 || val.match(/ip$/i) || (title && title.match(/IP address$/))) {
+                if (['srcAddr', 'dstAddr','sa', 'da'].indexOf(val) !== -1 || val.match(/ip$/i) || (title && title.match(/IP address$/))) {
                     column['formatter'] = (ip) => "<a href='#' onclick='return ip_link_handler(this)'>" + ip + '</a>';
                 }
 
                 // todo add date formatter for timestamps?
-                if (['ts', 'te', 'tr'].indexOf(val) !== -1) {
+                if (['firstSeen', 'lastSeen', 'ts', 'te', 'tr'].indexOf(val) !== -1) {
                     column['breakpoints'] = '';
                     column['type'] = 'text'; // 'date' needs moment.js library...
                 }
 
                 // add formatter for bytes
-                if (['ibyt', 'obyt', 'bpp', 'bps', 'byt', 'ibps', 'obps', 'ibpp', 'obpp'].indexOf(val) !== -1) {
+                if (['bytes', 'inBytes', 'outBytes', 'ibyt', 'obyt', 'bpp', 'bps', 'byt', 'ibps', 'obps', 'ibpp', 'obpp'].indexOf(val) !== -1) {
                     column['type'] = 'number';
                     column['formatter'] = (x) =>
                         filesize(x, {
@@ -1179,18 +1221,18 @@ $(document).ready(function () {
                 }
 
                 // add formatter for big numbers
-                if (['td', 'fl', 'pkt', 'ipkt', 'opkt', 'ipps', 'opps'].indexOf(val) !== -1) {
+                if (['packets', 'flows', 'duration', 'td', 'fl', 'pkt', 'ipkt', 'opkt', 'ipps', 'opps'].indexOf(val) !== -1) {
                     column['type'] = 'number';
                     column['formatter'] = numberWithCommas;
                 }
 
                 // define rest of numbers
-                if (['sp', 'dp', 'flP', 'ipktP', 'opktP', 'ibytP', 'obytP', 'pktP', 'bytP'].indexOf(val) !== -1) {
+                if (['srcPort', 'dstPort', 'sp', 'dp', 'flP', 'ipktP', 'opktP', 'ibytP', 'obytP', 'pktP', 'bytP'].indexOf(val) !== -1) {
                     column['type'] = 'number';
                 }
 
                 // ip addresses, protocol, value should not be hidden on small screens
-                if (['sa', 'da', 'pr', 'val'].indexOf(val) !== -1) {
+                if (['srcAddr', 'dstAddr', 'proto', 'sa', 'da', 'pr', 'val'].indexOf(val) !== -1) {
                     column['breakpoints'] = '';
                 }
 
