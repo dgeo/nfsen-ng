@@ -269,10 +269,10 @@ class Nfdump implements Processor {
     public function get_output_format($format): array {
         // todo calculations like bps/pps? flows? concatenate sa/sp to sap?
         return match ($format) {
-            'line' => ['ts', 'td', 'pr', 'sa', 'sp', 'da', 'dp', 'ipkt', 'ibyt', 'fl'],
-            'long' => ['ts', 'td', 'pr', 'sa', 'sp', 'da', 'dp', 'flg', 'stos', 'dtos', 'ipkt', 'ibyt', 'fl'],
-            'extended' => ['ts', 'td', 'pr', 'sa', 'sp', 'da', 'dp', 'ipkt', 'ibyt', 'ibps', 'ipps', 'ibpp'],
-            'full' => ['ts', 'te', 'td', 'sa', 'da', 'sp', 'dp', 'pr', 'flg', 'fwd', 'stos', 'ipkt', 'ibyt', 'opkt', 'obyt', 'in', 'out', 'sas', 'das', 'smk', 'dmk', 'dtos', 'dir', 'nh', 'nhb', 'svln', 'dvln', 'ismc', 'odmc', 'idmc', 'osmc', 'mpls1', 'mpls2', 'mpls3', 'mpls4', 'mpls5', 'mpls6', 'mpls7', 'mpls8', 'mpls9', 'mpls10', 'cl', 'sl', 'al', 'ra', 'eng', 'exid', 'tr'],
+            'line' => ['firstSeen', 'duration', 'proto', 'srcAddr', 'srcPort', 'dstAddr', 'dstPort', 'inPackets', 'inBytes', 'flows'],
+            'long' => ['firstSeen', 'duration', 'proto', 'srcAddr', 'srcPort', 'dstAddr', 'dstPort', 'flags', 'srcTos', 'dstTos', 'inPackets', 'inBytes', 'flows'],
+            'extended' => ['firstSeen', 'duration', 'proto', 'srcAddr', 'srcPort', 'dstAddr', 'dstPort', 'inPackets', 'inBytes', 'ibps', 'ipps', 'ibpp'],
+            'full' => ['firstSeen', 'te', 'duration', 'srcAddr', 'dstAddr', 'srcPort', 'dstPort', 'proto', 'flags', 'fwdStatus', 'srcTos', 'inPackets', 'inBytes', 'outPackets', 'outBytes', 'input', 'output', 'srcAS', 'dstAS', 'srcMask', 'dstMask', 'dstTos', 'direction', 'nextIP', 'bgpNextIP', 'srcVlan', 'dstVlan', 'inSrcMac', 'outDstMac', 'inDstMac', 'outSrcMac', 'mplsLabel1', 'mplsLabel2', 'mplsLabel3', 'mplsLabel4', 'mplsLabel5', 'mplsLabel6', 'mplsLabel7', 'mplsLabel8', 'mplsLabel9', 'mplsLabel10', 'clientLatency', 'serverLatency', 'appLatency', 'routerIP', 'engine', 'exporterID', 'received'],
             default => explode(' ', str_replace(['fmt:', '%'], '', (string) $format)),
         };
     }
